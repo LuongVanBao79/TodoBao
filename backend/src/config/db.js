@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+
+export const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGODB_CONNECTIONSTRING);
+
+        console.log("Ket not CSDL thanh cong");
+    } catch (error) {
+        console.error("Loi khi ket noi CSDL: ", err);
+        process.exit(1); // exit with error
+    };
+};
