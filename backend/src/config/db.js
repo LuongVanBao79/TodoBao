@@ -6,7 +6,7 @@ export const connectDB = async () => {
 
         console.log("Ket not CSDL thanh cong");
     } catch (error) {
-        console.error("Loi khi ket noi CSDL: ", err);
+        console.error("Loi khi ket noi CSDL: ", error);
         process.exit(1); // exit with error
     };
 };
