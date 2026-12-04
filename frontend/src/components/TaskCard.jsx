@@ -51,7 +51,7 @@ const TaskCard = ({ task, index, handleTaskChanged }) => {
         });
         toast.success(`${task.title} đã hoàn thành.`);
       } else {
-        await api.put(`/task/${task._id}`, {
+        await api.put(`/tasks/${task._id}`, {
           status: "active",
           completedAt: null,
         });
