@@ -77,7 +77,7 @@ export const updateTask = async (req, res) => {
         status,
         completedAt,
       },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!updatedTask) {
@@ -86,6 +86,9 @@ export const updateTask = async (req, res) => {
 
     res.status(200).json(updatedTask);
   } catch (error) {
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({ message: "Du lieu khong hop le" });
+    }
     console.error("Loi khi goi updateTask", error);
     res.status(500).json({ message: "Loi he thong" });
   }
